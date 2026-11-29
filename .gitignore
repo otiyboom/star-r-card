@@ -1,0 +1,72 @@
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-com.github.tangyi.common.basic.cache
+
+### IntelliJ IDEA ###
+/.idea/
+*.iws
+*.iml
+*.ipr
+out
+bin
+
+.winc/
+.workbuddy/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+.DS_Store
+ML-labb
+istio-1.5.*
+
+**/package-lock.json
+**/node_modules/
+**/*.log
+**/*.bin
+**/*.lock
+logs
+mysql_tmp
+data
+*.jks
+
+# local runtime / verification artifacts
+.codex-runtime/
+.playwright-cli/
+output/
+tmp/
+temp/
+prototypes/*
+.trae-html-share-packages/*
+
+# ai
+.agents
+.codex
+AGENTS.md
+!AGENTS.md
+.trae/*
+.qoder/*
+.codegraph/
+
+# 本地部署与个人配置
+/deploy/.env
+# kkFileView Linux 编译包体积较大，不入库，部署时手动上传
+.env.local
+.env.*.local
+*.local.env
+
+# 私钥与证书密钥
+*.key
+*.p12
+*.pfx
+
+# 编辑器本地配置
+/.vscode/
