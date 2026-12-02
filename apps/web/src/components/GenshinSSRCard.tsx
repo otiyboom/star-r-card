@@ -140,7 +140,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
             <img src="/assets/genshin/mondstadt-crest.png" alt="crest" className="corner-crest bottom-right" />
           </div>
 
-          {/* L7: 核心破框角色立绘 (阿贝多，头部与手臂破出中景边框) */}
+          {/* L7: 核心角色立绘 (阿贝多，完整收在卡牌画幅内，下摆藏于底座之后) */}
           <div className="card-layer layer-7-popout-character">
             <img
               src="/assets/genshin/albedo.png"
@@ -476,21 +476,23 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
         .corner-crest.bottom-left { bottom: -11px; left: -11px; }
         .corner-crest.bottom-right { bottom: -11px; right: -11px; }
 
-        /* L7: 核心破框阿贝多立绘 */
+        /* L7: 核心阿贝多立绘 (overflow: hidden 保证立绘不越出卡牌画幅) */
         .layer-7-popout-character {
           z-index: 8;
           inset: 0;
-          display: flex;
-          align-items: flex-start;
-          justify-content: center;
-          transform: translateZ(45px) translate(calc(var(--raw-x, 0) * 14px), calc(var(--raw-y, 0) * 10px));
+          overflow: hidden;
+          border-radius: inherit;
+          /* 视差位移收敛到左右留白内，避免倾斜时贴边的指尖被裁切 */
+          transform: translateZ(45px) translate(calc(var(--raw-x, 0) * 5px), calc(var(--raw-y, 0) * 4px));
           transition: transform 0.08s ease-out;
         }
         .albedo-popout-img {
-          height: 420px; /* 半身像按高度定位，大腿截断处藏到 L10 底座之后 */
-          width: auto;
-          margin-top: -20px; /* 头部冲出卡面上边界 */
-          transform: translateX(-19px); /* 人物在原图中偏右，左移让头部水平居中 */
+          position: absolute;
+          left: 50%;
+          bottom: 146px; /* 底边压到 L10 弧形底座之后，下摆截断处被遮住 */
+          width: 92%; /* 按卡牌宽度缩放，高度自适应，左右留出倾斜余量 */
+          height: auto;
+          transform: translateX(-50%); /* 人物在原图中偏右，水平居中 */
           filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.7));
           pointer-events: none;
         }
