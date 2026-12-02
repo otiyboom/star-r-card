@@ -14,9 +14,9 @@ export const Manage: React.FC = () => {
             查看与管理已生成的 3D SSR 卡牌作品、图层分片与材质配置。
           </p>
         </div>
-        <Link to="/studio" className="btn-primary-dark">
+        <Link to="/editor" className="btn-primary-dark">
           <Plus size={16} />
-          新建卡牌项目
+          新建卡牌
         </Link>
       </div>
 

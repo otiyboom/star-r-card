@@ -49,9 +49,9 @@ export const Navbar: React.FC = () => {
 
         {/* Right CTA */}
         <div className="navbar-actions">
-          <Link to="/studio" className="btn-primary-dark">
+          <Link to="/editor" className="btn-primary-dark">
             <Sliders size={15} />
-            体验工坊
+            打开编辑器
           </Link>
         </div>
       </div>
