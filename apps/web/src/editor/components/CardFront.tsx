@@ -137,7 +137,7 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
           right: 14px;
           bottom: 14px;
           height: 150px;
-          z-index: 3;
+          z-index: 9;
           border: 1px solid rgba(216, 180, 101, 0.9);
           border-radius: 50% 50% 13px 13px / 18% 18% 13px 13px;
           background: linear-gradient(180deg, rgba(31, 39, 59, 0.88), rgba(10, 14, 24, 0.98) 32%);
@@ -230,13 +230,13 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
         }
         .editor-front__holo-a {
           z-index: 10;
-          background: linear-gradient(115deg, transparent 5%, rgba(255, 99, 92, 0.25) 20%, rgba(255, 212, 94, 0.32) 35%, rgba(88, 220, 178, 0.25) 50%, rgba(92, 158, 255, 0.3) 65%, rgba(199, 113, 255, 0.24) 80%, transparent 95%);
+          background: linear-gradient(145deg, transparent 5%, rgba(255, 99, 92, 0.25) 20%, rgba(255, 212, 94, 0.32) 35%, rgba(88, 220, 178, 0.25) 50%, rgba(92, 158, 255, 0.3) 65%, rgba(199, 113, 255, 0.24) 80%, transparent 95%);
           background-size: 240% 240%;
           background-position: var(--pointer-x) var(--pointer-y);
         }
         .editor-front__holo-b {
           z-index: 11;
-          background: linear-gradient(-65deg, transparent 24%, rgba(255, 219, 131, 0.16) 45%, rgba(255, 250, 220, 0.45) 50%, rgba(255, 219, 131, 0.16) 55%, transparent 76%);
+          background: linear-gradient(-45deg, transparent 24%, rgba(255, 219, 131, 0.16) 45%, rgba(255, 250, 220, 0.45) 50%, rgba(255, 219, 131, 0.16) 55%, transparent 76%);
           background-size: 280% 280%;
           background-position: calc(100% - var(--pointer-x)) calc(100% - var(--pointer-y));
         }

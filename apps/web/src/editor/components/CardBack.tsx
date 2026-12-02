@@ -227,7 +227,7 @@ export const CardBack: React.FC<CardBackProps> = ({ card, overrides }) => {
           z-index: 12;
           border-radius: 14px;
           opacity: calc(var(--layer-intensity, 1) * 0.55);
-          background: linear-gradient(110deg, transparent 25%, rgba(255,226,154,0.08) 40%, rgba(255,240,193,0.38) 49%, rgba(255,226,154,0.08) 58%, transparent 75%);
+          background: linear-gradient(145deg, transparent 25%, rgba(255,226,154,0.08) 40%, rgba(255,240,193,0.38) 49%, rgba(255,226,154,0.08) 58%, transparent 75%);
           background-size: 260% 100%;
           background-position: calc(100% - var(--pointer-x)) center;
           mix-blend-mode: screen;
