@@ -632,11 +632,17 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           transform: translateZ(90px);
         }
         .ssr-text {
+          /* 斜体字形墨迹会超出元素盒，而 background-clip: text 只在盒内绘制背景，
+             因此用 padding 扩大绘制区并用负 margin 抵消位移，避免尾部 R 被裁切 */
+          display: inline-block;
+          padding: 6px 14px 8px 6px;
+          margin: -6px -14px -8px -6px;
           font-family: Impact, sans-serif;
           font-size: 32px;
           font-style: italic;
           background: linear-gradient(135deg, #ffffff 0%, #ffdf58 45%, #ff8b00 100%);
           -webkit-background-clip: text;
+          background-clip: text;
           -webkit-text-fill-color: transparent;
           filter: drop-shadow(0 2px 8px rgba(255, 140, 0, 0.85));
           letter-spacing: 1px;
