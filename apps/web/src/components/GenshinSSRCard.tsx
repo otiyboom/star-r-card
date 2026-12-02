@@ -230,7 +230,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           {/* 底部名言信息条 */}
           <div className="back-quote-bar">
             <div className="back-avatar-frame">
-              <img src="/assets/genshin/albedo.png" alt="Albedo Avatar" className="back-avatar-img" />
+              <img src="/assets/genshin/albedo-avatar.webp" alt="Albedo Avatar" className="back-avatar-img" />
             </div>
             <div className="back-quote-content">
               <span className="back-quote-title">西风骑士团首席炼金术士</span>
@@ -399,15 +399,19 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           background: linear-gradient(
             115deg,
             transparent 0%,
-            rgba(255, 80, 80, 0.35) 15%,
-            rgba(255, 200, 50, 0.45) 30%,
-            rgba(60, 240, 160, 0.4) 45%,
-            rgba(50, 180, 255, 0.45) 60%,
-            rgba(200, 80, 255, 0.4) 75%,
+            rgba(255, 80, 80, 0.6) 15%,
+            rgba(255, 200, 50, 0.75) 30%,
+            rgba(60, 240, 160, 0.7) 45%,
+            rgba(50, 180, 255, 0.75) 60%,
+            rgba(200, 80, 255, 0.7) 75%,
             transparent 100%
           );
           background-size: 250% 250%;
-          background-position: calc(var(--pointer-x, 50%) * 1.5 - 25%) calc(var(--pointer-y, 50%) * 1.5 - 25%);
+          background-repeat: no-repeat;
+          /* 位置必须夹在 0% ~ 100%，否则渐变色块会滑出画幅，露出矩形硬边 */
+          background-position:
+            clamp(0%, calc(var(--pointer-x, 50%) * 1.5 - 25%), 100%)
+            clamp(0%, calc(var(--pointer-y, 50%) * 1.5 - 25%), 100%);
           transform: translateZ(16px);
         }
 
@@ -424,8 +428,11 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
             transparent 80%
           );
           background-size: 300% 300%;
-          /* 反向移动：使用 100% 减去 pointer-x */
-          background-position: calc((100% - var(--pointer-x, 50%)) * 1.8 - 40%) calc((100% - var(--pointer-y, 50%)) * 1.8 - 40%);
+          background-repeat: no-repeat;
+          /* 反向移动：使用 100% 减去 pointer-x，同样夹在 0% ~ 100% 内防止色块出画幅 */
+          background-position:
+            clamp(0%, calc((100% - var(--pointer-x, 50%)) * 1.8 - 40%), 100%)
+            clamp(0%, calc((100% - var(--pointer-y, 50%)) * 1.8 - 40%), 100%);
           transform: translateZ(20px);
         }
 
@@ -460,9 +467,10 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           transition: transform 0.08s ease-out;
         }
         .albedo-popout-img {
-          width: 290px;
-          height: auto;
-          margin-top: -30px; /* 关键：头部冲出 L6 内框上边界 30px */
+          height: 420px; /* 半身像按高度定位，大腿截断处藏到 L10 底座之后 */
+          width: auto;
+          margin-top: -20px; /* 头部冲出卡面上边界 */
+          transform: translateX(-19px); /* 人物在原图中偏右，左移让头部水平居中 */
           filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.7));
           pointer-events: none;
         }
@@ -648,8 +656,6 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
         .back-bg-pattern {
           position: absolute;
           inset: 0;
-          background-image: url('/assets/genshin/card-bg.png');
-          background-size: cover;
           opacity: 0.85;
         }
         .back-sunburst-lines {
@@ -727,9 +733,9 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           background: #101524;
         }
         .back-avatar-img {
-          width: 130%;
-          margin-top: -4px;
-          margin-left: -5px;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
         .back-quote-content {
           display: flex;

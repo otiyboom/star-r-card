@@ -218,7 +218,7 @@ export const Manage: React.FC = () => {
           width: 38px;
           height: 38px;
           border-radius: 50%;
-          background: url('/assets/genshin/albedo.png') center 10% / cover no-repeat;
+          background: url('/assets/genshin/albedo-avatar.webp') center / cover no-repeat;
           border: 1.5px solid var(--color-mist);
         }
         .char-title {
