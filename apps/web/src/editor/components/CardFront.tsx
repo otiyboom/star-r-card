@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { elementOptions } from '../defaults';
 import type { CardData, LayerId, LayerOverrides, StarLevel } from '../types';
 import { getLayerStyle, getTextStyle } from './rendererUtils';
@@ -31,6 +31,7 @@ const rankByStars: Record<StarLevel, string> = { 1: 'B', 2: 'A', 3: 'S', 4: 'SR'
 export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
   const element = elementOptions.find((option) => option.id === card.badgesElement) ?? elementOptions[1];
   const starAlignment = card.starsAlign === 'left' ? 'flex-start' : card.starsAlign === 'right' ? 'flex-end' : 'center';
+  const bottomPanelGradientId = useId().replace(/:/g, '');
 
   return (
     <div className="editor-front">
@@ -40,7 +41,29 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
         <Layer id="front.baseBorder" className="editor-front__base-border" overrides={overrides} />
         <Layer id="front.metalRim" className="editor-front__metal-rim" overrides={overrides} />
         <Layer id="front.innerFrame" className="editor-front__inner-frame" overrides={overrides} />
-        <Layer id="front.bottomPanel" className="editor-front__bottom-panel" overrides={overrides} />
+        <Layer id="front.bottomPanel" className="editor-front__bottom-panel" overrides={overrides}>
+          {/* 顶边为向下凹陷的弧线（两端高、中间低），底部圆角 */}
+          <svg
+            className="editor-front__bottom-panel-arc"
+            viewBox="0 0 296 150"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={bottomPanelGradientId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#1f273b" stopOpacity="0.88" />
+                <stop offset="0.32" stopColor="#0a0e18" stopOpacity="0.98" />
+                <stop offset="1" stopColor="#0a0e18" stopOpacity="0.98" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 0.75 0.75 Q 148 22.5 295.25 0.75 L 295.25 137 Q 295.25 149.25 283 149.25 L 13 149.25 Q 0.75 149.25 0.75 137 Z"
+              fill={`url(#${bottomPanelGradientId})`}
+              stroke="rgba(216, 180, 101, 0.9)"
+              strokeWidth="1"
+            />
+          </svg>
+        </Layer>
         <Layer id="front.innerFrameFront" className="editor-front__inner-frame-front" overrides={overrides} />
 
         <Layer id="front.bgImage" className="editor-front__bg-image" overrides={overrides}>
@@ -138,10 +161,12 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
           bottom: 14px;
           height: 150px;
           z-index: 9;
-          border: 1px solid rgba(216, 180, 101, 0.9);
-          border-radius: 50% 50% 13px 13px / 18% 18% 13px 13px;
-          background: linear-gradient(180deg, rgba(31, 39, 59, 0.88), rgba(10, 14, 24, 0.98) 32%);
-          box-shadow: 0 -12px 28px rgba(4, 7, 14, 0.6);
+          filter: drop-shadow(0 -10px 22px rgba(4, 7, 14, 0.55));
+        }
+        .editor-front__bottom-panel-arc {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
         .editor-front__inner-frame-front {
           inset: 18px;

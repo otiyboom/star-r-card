@@ -164,8 +164,28 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
             <span className="shard sh-3" />
           </div>
 
-          {/* L10: 底部弧形遮罩底座 (整齐遮挡阿贝多下半身) */}
-          <div className="card-layer layer-10-bottom-panel" />
+          {/* L10: 底部弧形遮罩底座 (整齐遮挡阿贝多下半身)，顶边为向下凹陷的弧线 */}
+          <div className="card-layer layer-10-bottom-panel">
+            <svg
+              className="bottom-panel-arc"
+              viewBox="0 0 296 155"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="genshin-bottom-panel-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#191e30" stopOpacity="0.94" />
+                  <stop offset="1" stopColor="#0e121e" stopOpacity="0.98" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 0.75 0.75 Q 148 22.5 295.25 0.75 L 295.25 142.25 Q 295.25 154.25 283.25 154.25 L 12.75 154.25 Q 0.75 154.25 0.75 142.25 Z"
+                fill="url(#genshin-bottom-panel-fill)"
+                stroke="#d4af37"
+                strokeWidth="1.5"
+              />
+            </svg>
+          </div>
 
           {/* L11: 底部 5 星与角色名言信息内容 */}
           <div className="card-layer layer-11-info-content">
@@ -517,7 +537,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           50% { transform: translateY(18px) rotate(35deg); }
         }
 
-        /* L10: 底部弧形遮罩底座 (整齐遮挡立绘下半身) */
+        /* L10: 底部弧形遮罩底座 (整齐遮挡立绘下半身)，顶边向下凹陷 */
         .layer-10-bottom-panel {
           z-index: 11;
           position: absolute;
@@ -525,12 +545,13 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           left: 14px;
           right: 14px;
           height: 155px;
-          background: linear-gradient(180deg, rgba(25, 30, 48, 0.94) 0%, rgba(14, 18, 30, 0.98) 100%);
-          border: 1.5px solid #d4af37;
-          border-radius: 20px 20px 12px 12px;
-          clip-path: ellipse(125% 90% at 50% 100%);
           transform: translateZ(65px);
-          box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.7);
+        }
+        .bottom-panel-arc {
+          display: block;
+          width: 100%;
+          height: 100%;
+          filter: drop-shadow(0 -10px 25px rgba(0, 0, 0, 0.7));
         }
 
         /* L11: 底部信息内容 */
