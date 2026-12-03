@@ -233,7 +233,7 @@ const LayerInspector: React.FC<{ layer: LayerDefinition; editor: EditorState }> 
               onChange={(mode) => updateCard({
                 graffiti: mode === 'image'
                   ? { kind: 'image', src: SAMPLE_GRAFFITI_SRC }
-                  : { kind: 'text', text: card.graffiti.kind === 'text' ? card.graffiti.text : '原神' },
+                  : { kind: 'text', text: card.graffiti.kind === 'text' ? card.graffiti.text : 'Genshin Impact' },
               })}
             />
           </Field>

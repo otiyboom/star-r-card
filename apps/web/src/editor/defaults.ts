@@ -25,7 +25,7 @@ export const defaultTextStyles: Record<TextSlot, TextStyle> = {
   prefix: { fontSize: 13, color: '#ffde8a', fontWeight: 600, letterSpacing: 1, lineHeight: 1.2, align: 'center' },
   name: { fontSize: 28, color: '#ffffff', fontWeight: 700, letterSpacing: 2, lineHeight: 1.1, align: 'center' },
   quote: { fontSize: 11, color: '#b8c4d9', fontWeight: 400, letterSpacing: 0.2, lineHeight: 1.5, align: 'center' },
-  graffiti: { fontSize: 38, color: '#f5e4b2', fontWeight: 700, letterSpacing: 4, lineHeight: 1.1, align: 'center' },
+  graffiti: { fontSize: 32, color: '#f5e4b2', fontWeight: 700, letterSpacing: 2, lineHeight: 1.1, align: 'center' },
   backQuote: { fontSize: 12, color: '#d4deed', fontWeight: 400, letterSpacing: 0.2, lineHeight: 1.5, align: 'left' },
 };
 
@@ -57,7 +57,7 @@ export const createDefaultCard = (): CardData => ({
   subject: 'anime',
   badgesElement: 'geo',
   badgesLogoBg: '#1f2a44',
-  graffiti: { kind: 'text', text: '原神' },
+  graffiti: { kind: 'text', text: 'Genshin Impact' },
   characterImage: '/assets/genshin/albedo.png',
   backLogoImage: '/assets/genshin/mondstadt-crest.png',
   backLogoSubImage: '/assets/genshin/genshin-logo-en.png',

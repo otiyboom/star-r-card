@@ -238,17 +238,16 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
           mix-blend-mode: screen;
         }
         .editor-front__graffiti {
-          top: 24px;
-          right: 23px;
+          top: 92px;
+          left: 12px;
+          right: 12px;
           z-index: 7;
           --layer-depth: 34px;
-          max-height: 230px;
-          transform-origin: top right;
+          transform-origin: top center;
         }
         .editor-front__graffiti span {
           display: block;
-          writing-mode: vertical-rl;
-          text-orientation: upright;
+          text-transform: uppercase;
           text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
         }
         .editor-front__graffiti img { display: block; width: 82px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75)); }
