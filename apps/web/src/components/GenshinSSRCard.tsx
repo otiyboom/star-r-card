@@ -39,7 +39,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
       const cx = currentX.current;
       const cy = currentY.current;
 
-      const baseTilt = 14 * tiltSensitivity;
+      const baseTilt = 18 * tiltSensitivity;
       const tiltX = -cy * baseTilt;
       const tiltY = cx * baseTilt;
 
@@ -291,11 +291,12 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           position: relative;
           transform-style: preserve-3d;
           transition: transform 0.75s cubic-bezier(0.2, 0.85, 0.3, 1);
-          transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+          /* 常态保留 4°/6° 微倾角，配合厚度板让卡牌静止时也有立体姿态 */
+          transform: rotateX(calc(var(--tilt-x, 0deg) + 4deg)) rotateY(calc(var(--tilt-y, 0deg) - 6deg));
         }
 
         .card-flipper.is-flipped {
-          transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(180deg - var(--tilt-y, 0deg)));
+          transform: rotateX(calc(var(--tilt-x, 0deg) + 4deg)) rotateY(calc(174deg - var(--tilt-y, 0deg)));
         }
 
         /* 3D 爆炸图模式 (Layer Explosion View) */
@@ -326,6 +327,19 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           backface-visibility: hidden;
           -webkit-backface-visibility: hidden;
           overflow: visible;
+        }
+
+        /* 卡牌截面：正反面各挂一块 z=-16px 的暗色厚板，倾斜时在贴边一侧露出细条，
+           形成实体卡边；因为挂在各自面内，翻转后不会跑到牌背前面 */
+        .card-front::before,
+        .card-back::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 24px;
+          background: linear-gradient(135deg, #59647c 0%, #2b3346 40%, #0b0f17 100%);
+          transform: translateZ(-16px);
+          pointer-events: none;
         }
 
         .card-front {
@@ -364,11 +378,13 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
         /* 正面 14 层详尽样式                                     */
         /* ---------------------------------------------------- */
         
-        /* L1: 底座边框 */
+        /* L1: 底座边框 (投影随倾斜方向偏移，强化卡牌与台面的距离感) */
         .layer-1-base {
           z-index: 1;
           border: 4px solid #232838;
-          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #101420;
+          box-shadow:
+            calc(var(--raw-x, 0) * -22px) calc(20px + var(--raw-y, 0) * -16px) 45px rgba(0, 0, 0, 0.65),
+            inset 0 0 0 2px #101420;
           background: #151a26;
         }
 
@@ -385,16 +401,40 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           100% { box-shadow: 0 0 26px rgba(255, 215, 80, 0.8), inset 0 0 14px rgba(255, 240, 180, 0.6); }
         }
 
-        /* L3: 星盘暗纹视差背景 */
+        /* L3: 角色立绘氛围底图 (高斯模糊 + 压暗，作为卡牌背景) */
         .layer-3-bg {
           z-index: 3;
           inset: 6px;
           border-radius: 18px;
+          overflow: hidden;
           background-color: #1b2238;
-          background-image: url('/assets/genshin/card-bg.png');
+          transform: translateZ(4px) translate(calc(var(--raw-x, 0) * -7px), calc(var(--raw-y, 0) * -7px));
+        }
+        /* 伪元素单独承载背景图与滤镜，负 inset 让模糊边缘溢出后被层内裁掉，避免糊住金色包边 */
+        .layer-3-bg::before {
+          content: '';
+          position: absolute;
+          inset: -48px;
+          background-image: url('/assets/genshin/albedo.png');
           background-size: cover;
-          background-position: center;
-          transform: translateZ(6px) translate(calc(var(--raw-x, 0) * -7px), calc(var(--raw-y, 0) * -7px));
+          background-position: center 12%;
+          filter: blur(18px) brightness(0.48) saturate(0.85);
+        }
+        /* 紫色调色层 + 上下暗角，让立绘底图融入原卡配色并保证文字可读 */
+        .layer-3-bg::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(circle at 50% 42%, rgba(8, 10, 20, 0) 28%, rgba(8, 10, 20, 0.5) 100%),
+            linear-gradient(160deg, rgba(58, 36, 96, 0.5) 0%, rgba(24, 30, 54, 0.45) 55%, rgba(12, 16, 30, 0.6) 100%),
+            linear-gradient(
+              180deg,
+              rgba(10, 14, 26, 0.35) 0%,
+              rgba(10, 14, 26, 0) 35%,
+              rgba(10, 14, 26, 0.1) 65%,
+              rgba(10, 14, 26, 0.5) 100%
+            );
         }
 
         /* L4: 原神官方中文标 */
@@ -404,7 +444,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           top: 14px;
           right: 18px;
           width: 70px;
-          transform: translateZ(12px) translate(calc(var(--raw-x, 0) * -4px), calc(var(--raw-y, 0) * -4px));
+          transform: translateZ(6px) translate(calc(var(--raw-x, 0) * -4px), calc(var(--raw-y, 0) * -4px));
         }
         .genshin-cn-img {
           width: 100%;
@@ -432,7 +472,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           background-position:
             clamp(0%, calc(var(--pointer-x, 50%) * 1.5 - 25%), 100%)
             clamp(0%, calc(var(--pointer-y, 50%) * 1.5 - 25%), 100%);
-          transform: translateZ(16px);
+          transform: translateZ(10px);
         }
 
         .layer-5b-foil-gold {
@@ -453,17 +493,19 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           background-position:
             clamp(0%, calc((100% - var(--pointer-x, 50%)) * 1.8 - 40%), 100%)
             clamp(0%, calc((100% - var(--pointer-y, 50%)) * 1.8 - 40%), 100%);
-          transform: translateZ(20px);
+          transform: translateZ(14px);
         }
 
-        /* L6: 中景雕花内框 */
+        /* L6: 中景雕花内框 (外投影让它浮在背景之上，强化夹层关系) */
         .layer-6-inner-frame {
           z-index: 7;
           inset: 16px;
           border: 1.5px solid rgba(220, 185, 120, 0.65);
-          box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+          box-shadow:
+            inset 0 0 12px rgba(0, 0, 0, 0.5),
+            0 6px 16px rgba(0, 0, 0, 0.42);
           border-radius: 12px;
-          transform: translateZ(25px);
+          transform: translateZ(18px);
         }
         .corner-crest {
           position: absolute;
@@ -483,7 +525,7 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           overflow: hidden;
           border-radius: inherit;
           /* 视差位移收敛到左右留白内，避免倾斜时贴边的指尖被裁切 */
-          transform: translateZ(45px) translate(calc(var(--raw-x, 0) * 5px), calc(var(--raw-y, 0) * 4px));
+          transform: translateZ(48px) translate(calc(var(--raw-x, 0) * 5px), calc(var(--raw-y, 0) * 4px));
           transition: transform 0.08s ease-out;
         }
         .albedo-popout-img {
@@ -658,13 +700,26 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           border-radius: inherit;
           background: radial-gradient(
             circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-            rgba(255, 255, 255, 0.45) 0%,
-            rgba(255, 255, 255, 0.12) 32%,
-            transparent 65%
+            rgba(255, 255, 255, 0.52) 0%,
+            rgba(255, 255, 255, 0.16) 30%,
+            transparent 62%
           );
           mix-blend-mode: overlay;
           pointer-events: none;
           transform: translateZ(98px);
+        }
+
+        /* 卡牌边缘倒角：左上受光、右下背光的固定斜面，配合倾斜产生实体厚度感 */
+        .card-front::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 24px;
+          pointer-events: none;
+          z-index: 30;
+          box-shadow:
+            inset 3px 3px 5px rgba(255, 255, 255, 0.22),
+            inset -4px -6px 14px rgba(0, 0, 0, 0.5);
         }
 
         /* ---------------------------------------------------- */
