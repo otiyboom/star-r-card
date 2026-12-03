@@ -34,6 +34,9 @@ export const CardRenderer: React.FC<CardRendererProps> = ({
         element.style.setProperty('--tilt-y', `${(currentX.current * 12).toFixed(2)}deg`);
         element.style.setProperty('--pointer-x', `${((currentX.current * 0.5 + 0.5) * 100).toFixed(1)}%`);
         element.style.setProperty('--pointer-y', `${((currentY.current * 0.5 + 0.5) * 100).toFixed(1)}%`);
+        // 归一化指针位置（-1 ~ 1），供各图层的视差位移使用
+        element.style.setProperty('--raw-x', currentX.current.toFixed(3));
+        element.style.setProperty('--raw-y', currentY.current.toFixed(3));
       }
       rafId.current = requestAnimationFrame(updatePhysics);
     }
@@ -87,6 +90,8 @@ export const CardRenderer: React.FC<CardRendererProps> = ({
           --tilt-y: 0deg;
           --pointer-x: 50%;
           --pointer-y: 50%;
+          --raw-x: 0;
+          --raw-y: 0;
           width: 324px;
           height: 530px;
           flex: 0 0 324px;
@@ -105,11 +110,12 @@ export const CardRenderer: React.FC<CardRendererProps> = ({
           width: 324px;
           height: 530px;
           transform-style: preserve-3d;
-          transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+          /* 常态保留 4°/6° 微倾角，让卡牌静止时也有立体姿态 */
+          transform: rotateX(calc(var(--tilt-x) + 4deg)) rotateY(calc(var(--tilt-y) - 6deg));
           transition: transform 720ms cubic-bezier(0.2, 0.85, 0.3, 1);
         }
         .editor-card__flipper.is-flipped {
-          transform: rotateX(var(--tilt-x)) rotateY(calc(180deg - var(--tilt-y)));
+          transform: rotateX(calc(var(--tilt-x) + 4deg)) rotateY(calc(186deg - var(--tilt-y)));
         }
         .editor-card__face {
           position: absolute;
@@ -121,12 +127,16 @@ export const CardRenderer: React.FC<CardRendererProps> = ({
           -webkit-backface-visibility: hidden;
           transform-style: preserve-3d;
         }
+        /* 卡牌截面：由正面图层内的 .editor-front__edge 承载（level 见 CardFront） */
         .editor-card__face--front { transform: rotateY(0deg); }
         .editor-card__face--back { transform: rotateY(180deg); }
         .editor-card__layer {
           position: absolute;
           pointer-events: none;
           box-sizing: border-box;
+          /* 景深基座：--layer-depth 决定层在 Z 轴的位置，--parallax-x/y 为指针视差系数 */
+          transform: translateZ(var(--layer-depth, 0px))
+            translate(calc(var(--raw-x, 0) * var(--parallax-x, 0) * 1px), calc(var(--raw-y, 0) * var(--parallax-y, 0) * 1px));
         }
         @media (prefers-reduced-motion: reduce) {
           .editor-card__flipper { transition-duration: 0.01ms; }
