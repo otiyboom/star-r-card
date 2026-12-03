@@ -261,7 +261,7 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
         }
         .editor-front__holo-b {
           z-index: 11;
-          background: linear-gradient(-45deg, transparent 24%, rgba(255, 219, 131, 0.1) 45%, rgba(255, 250, 220, 0.24) 50%, rgba(255, 219, 131, 0.1) 55%, transparent 76%);
+          background: linear-gradient(-35deg, transparent 24%, rgba(255, 219, 131, 0.1) 45%, rgba(255, 250, 220, 0.24) 50%, rgba(255, 219, 131, 0.1) 55%, transparent 76%);
           background-size: 280% 280%;
           background-position: calc(100% - var(--pointer-x)) calc(100% - var(--pointer-y));
         }
