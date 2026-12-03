@@ -532,7 +532,8 @@ export const GenshinSSRCard: React.FC<GenshinSSRCardProps> = ({
           position: absolute;
           left: 50%;
           bottom: 146px; /* 底边压到 L10 弧形底座之后，下摆截断处被遮住 */
-          width: 92%; /* 按卡牌宽度缩放，高度自适应，左右留出倾斜余量 */
+          /* 素材换为 2154x1320 宽画布后，按画布比例放大，使立绘内容维持原有尺寸 */
+          width: calc(var(--card-w) * 1.81);
           height: auto;
           transform: translateX(-50%); /* 人物在原图中偏右，水平居中 */
           filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.7));
