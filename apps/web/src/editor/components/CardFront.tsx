@@ -254,7 +254,7 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
           mix-blend-mode: color-dodge;
         }
         .editor-front__holo-a {
-          z-index: 10;
+          z-index: 6;
           background: linear-gradient(145deg, transparent 5%, rgba(255, 99, 92, 0.25) 20%, rgba(255, 212, 94, 0.32) 35%, rgba(88, 220, 178, 0.25) 50%, rgba(92, 158, 255, 0.3) 65%, rgba(199, 113, 255, 0.24) 80%, transparent 95%);
           background-size: 240% 240%;
           background-position: var(--pointer-x) var(--pointer-y);
