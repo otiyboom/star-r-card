@@ -55,6 +55,7 @@ AGENTS.md
 .trae/*
 .qoder/*
 .codegraph/
+tools/*
 
 # 本地部署与个人配置
 /deploy/.env
