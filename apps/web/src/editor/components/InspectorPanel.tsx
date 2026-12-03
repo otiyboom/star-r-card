@@ -202,7 +202,7 @@ const LayerInspector: React.FC<{ layer: LayerDefinition; editor: EditorState }> 
     if (layer.id === 'front.badges') {
       return (
         <div className="inspector__section">
-          <Field label="元素徽章" hint="7 种元素共用岩元素占位图">
+          <Field label="元素徽章" hint="7 种元素">
             <SegmentedControl
               label="元素徽章"
               compact

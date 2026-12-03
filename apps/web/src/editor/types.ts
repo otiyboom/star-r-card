@@ -31,6 +31,8 @@ export interface CardData {
   badgesLogoBg: string;
   graffiti: Graffiti;
   characterImage: string;
+  /** 角色立绘的默认显示位置（x/y 偏移、scale 缩放、rotation 旋转），用于初始化 front.character 图层 */
+  characterLayout?: Pick<LayerOverride, 'x' | 'y' | 'scale' | 'rotation'>;
   petImage?: string;
   backLogoImage: string;
   backLogoSubImage: string;

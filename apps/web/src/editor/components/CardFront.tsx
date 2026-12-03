@@ -115,7 +115,7 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
           <div className="editor-front__rank-badge">{rankByStars[card.stars]}</div>
           <div className="editor-front__element-badge">
             <span className="editor-front__element-icon" style={{ backgroundColor: card.badgesLogoBg }}>
-              <SafeImage src="/assets/genshin/geo-element.png" alt="" draggable={false} />
+              <SafeImage src={element.icon} alt="" draggable={false} />
             </span>
             <span>{element.label}</span>
           </div>
@@ -264,8 +264,9 @@ export const CardFront: React.FC<CardFrontProps> = ({ card, overrides }) => {
         }
         .editor-front__character img {
           display: block;
-          width: 100%;
-          height: 100%;
+          /* 素材画布为 2154x1320 宽画幅，按 2 倍原生尺寸绘制，避免 transform 放大导致位图发虚 */
+          width: 200%;
+          height: 200%;
           object-fit: contain;
           object-position: bottom center;
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.58));
