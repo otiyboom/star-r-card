@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
+import { VisitCounter } from './VisitCounter';
 
 export const Layout: React.FC = () => {
   return (
@@ -17,6 +18,7 @@ export const Layout: React.FC = () => {
           </div>
           <div className="footer-right">
             <span>遵循 Awesomic 极简主义设计系统与 KISS 原则</span>
+            <VisitCounter />
           </div>
         </div>
       </footer>
@@ -45,6 +47,16 @@ export const Layout: React.FC = () => {
           justify-content: space-between;
           font-size: 13px;
           color: var(--color-steel);
+        }
+        .footer-right {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        .visit-counter {
+          color: var(--color-steel);
+          font-variant-numeric: tabular-nums;
         }
         .footer-brand {
           font-weight: 600;
