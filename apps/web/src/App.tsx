@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { Studio } from './pages/Studio';
 import { Templates } from './pages/Templates';
 import { Manage } from './pages/Manage';
+import { BadgeProto } from './pages/BadgeProto';
 import { EditorPage } from './editor/EditorPage';
 
 export const App: React.FC = () => {
@@ -12,6 +13,7 @@ export const App: React.FC = () => {
     <HashRouter>
       <Routes>
         <Route path="/editor" element={<EditorPage />} />
+        <Route path="/badge" element={<BadgeProto />} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="studio" element={<Studio />} />

@@ -75,7 +75,10 @@ export const createDefaultCard = (): CardData => ({
   stars: 5,
   badgesElement: 'pyro',
   characterImage: '/assets/genshin/klee.png',
-  characterLayout: { x: -90, y: 0, scale: 1 },
+  characterLayout: {
+    x: -90, y: 0, scale: 1,
+    badge: { x: -68, y: 110, scale: 1.12, rotation: -3 }, // 徽章用
+  },
   backLogoImage: '/assets/genshin/mondstadt-crest.png',
   backLogoSubImage: '/assets/genshin/genshin-logo-en.png',
   backAvatarImage: '/assets/genshin/klee-avatar.webp',
