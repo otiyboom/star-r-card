@@ -28,7 +28,7 @@ export const EditorTopbar: React.FC<EditorTopbarProps> = ({
   return (
     <header className="editor-topbar">
       <div className="editor-topbar__left">
-        <Link to="/manage" className="editor-topbar__back">
+        <Link to="/" className="editor-topbar__back">
           <ArrowLeft size={15} />
           返回
         </Link>
