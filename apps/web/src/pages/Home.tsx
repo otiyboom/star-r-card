@@ -1,189 +1,160 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Layers, Zap } from 'lucide-react';
+import { ArrowRight, Badge, CreditCard, Sparkles } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+interface Integration {
+  name: string;
+  desc: string;
+  to: string;
+  icon: LucideIcon;
+}
+
+const integrations: Integration[] = [
+  {
+    name: '原神二创卡牌',
+    desc: '卡面、卡背与角色立绘的 3D 破框展示，支持倾斜与翻转。',
+    to: '/editor',
+    icon: CreditCard,
+  },
+  {
+    name: '马口铁徽章',
+    desc: '凸面金属质感、边缘高光与随视角移动的表面扫光。',
+    to: '/badge',
+    icon: Badge,
+  },
+  {
+    name: '全息卡牌',
+    desc: '彩虹镭射、闪粉、镜面高光与清漆层叠加的稀有度变体。',
+    to: '/card-pack',
+    icon: Sparkles,
+  },
+];
 
 export const Home: React.FC = () => {
   return (
     <div className="home-container">
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-badge-wrap">
-          <span className="badge-ember">
-            <Sparkles size={12} />
-            GENSHIN IMPACT × 3D SSR CARD
-          </span>
-        </div>
-        <h1 className="hero-title">
-          下一代卡牌视觉交互引擎，<br />
-          破框立绘与双层镭射全息。
-        </h1>
-        <p className="hero-subtitle">
-          立足于第一性原理与纯现代 CSS 3D GPU 合成技术。无重型 3D 引擎负担，60 FPS 流畅物理倾斜、正反面 180° 无缝翻转与动态彩虹光栅。
-        </p>
-        <div className="hero-cta-group">
-          <Link to="/studio" className="btn-primary-dark hero-btn">
-            进入 Studio 实时工坊
-            <ArrowRight size={16} />
-          </Link>
-          <Link to="/templates" className="btn-ghost">
-            浏览预设模板库
-          </Link>
-        </div>
-      </section>
+      <p className="home__eyebrow">STAR CARD STUDIO</p>
+      <h1 className="home__title">项目集成内容</h1>
+      <p className="home__lead">
+        以 3D 卡牌与材质光效为核心的前端演示，目前集成了以下三类内容，点击卡片进入对应页面体验。
+      </p>
 
-      {/* Feature Showcase Grid (Awesomic 36px Cards) */}
-      <section className="features-grid">
-        <div className="awesomic-card feature-card">
-          <div className="feature-icon-wrap">
-            <Layers size={22} />
-          </div>
-          <h3 className="feature-title">三明治破框遮挡体系</h3>
-          <p className="feature-desc">
-            14 层 Z-Index 精准层叠，角色头部与手臂破出中景边框，下半身自然隐入底部弧形底板，营造突破画面的前后景深。
-          </p>
-        </div>
-
-        <div className="awesomic-card feature-card">
-          <div className="feature-icon-wrap">
-            <Sparkles size={22} />
-          </div>
-          <h3 className="feature-title">反向双层全息扫光</h3>
-          <p className="feature-desc">
-            基于颜色减淡（Color-Dodge）混合模式，多重周期彩虹光谱与金色光芒随陀螺仪/鼠标逆向位移，呈现真实 PVC 镭射镀膜质感。
-          </p>
-        </div>
-
-        <div className="awesomic-card feature-card">
-          <div className="feature-icon-wrap">
-            <Zap size={22} />
-          </div>
-          <h3 className="feature-title">阻尼平滑与 3D 翻转</h3>
-          <p className="feature-desc">
-            内置 Lerp 物理滤波平滑算法，消除传感器微颤；支持前后双面无缝 3D 翻转，正反两面各自独立具备真实迎光高光。
-          </p>
-        </div>
-      </section>
-
-      {/* Placeholder Banner for Editorial Feel */}
-      <section className="editorial-banner">
-        <div className="banner-content">
-          <span className="badge-pill">二创友好 · 自由扩展</span>
-          <h2>阿贝多「白垩之子」SSR 专属示范现已上线</h2>
-          <p>
-            已接入原神蒙德城风车神圣徽记、岩元素印记与星盘夜空底图。可在 Studio 自由调试各项物理与着色器参数。
-          </p>
-        </div>
-        <Link to="/studio" className="btn-primary-dark">
-          立即体验阿贝多卡牌
-        </Link>
-      </section>
+      <ul className="home__list">
+        {integrations.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li key={item.name}>
+              <Link to={item.to} className="home__item">
+                <span className="home__item-icon">
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h2 className="home__item-name">{item.name}</h2>
+                <p className="home__item-desc">{item.desc}</p>
+                <ArrowRight className="home__item-arrow" size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
 
       <style>{`
         .home-container {
           max-width: var(--page-max-width);
+          min-height: 100vh;
           margin: 0 auto;
-          padding: 60px 24px 80px;
+          padding: 80px 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
         }
-        .hero-section {
-          text-align: center;
-          max-width: 860px;
-          margin: 0 auto 80px;
+        .home__eyebrow {
+          margin-bottom: 14px;
+          font-size: 12px;
+          letter-spacing: 0.24em;
+          color: var(--color-fog);
         }
-        .hero-badge-wrap {
-          margin-bottom: 24px;
-        }
-        .hero-title {
-          font-size: 56px;
-          line-height: 1.16;
+        .home__title {
+          margin-bottom: 14px;
+          font-size: 44px;
           font-weight: 700;
+          line-height: 1.1;
+          letter-spacing: -0.03em;
           color: var(--color-obsidian);
-          letter-spacing: -1.5px;
-          margin-bottom: 24px;
         }
-        .hero-subtitle {
+        .home__lead {
+          max-width: 600px;
           font-size: 16px;
-          line-height: 1.6;
+          line-height: 1.75;
           color: var(--color-steel);
-          margin-bottom: 36px;
-          max-width: 680px;
-          margin-left: auto;
-          margin-right: auto;
         }
-        .hero-cta-group {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 16px;
-        }
-        .hero-btn {
-          padding: 14px 26px;
-          font-size: 15px;
-        }
-        .features-grid {
+        .home__list {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-          margin-bottom: 80px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+          margin-top: 36px;
+          list-style: none;
         }
-        .feature-card {
+        .home__item {
+          position: relative;
           display: flex;
           flex-direction: column;
-          gap: 16px;
-          transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .feature-card:hover {
-          transform: translateY(-3px);
-          border-color: var(--color-mist);
-        }
-        .feature-icon-wrap {
-          width: 44px;
-          height: 44px;
-          border-radius: 12px;
-          background-color: var(--color-paper);
-          color: var(--color-obsidian);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .feature-title {
-          font-size: 20px;
-          font-weight: 600;
-          color: var(--color-obsidian);
-        }
-        .feature-desc {
-          font-size: 14px;
-          line-height: 1.55;
-          color: var(--color-fog);
-        }
-        .editorial-banner {
-          background-color: #ffffff;
+          height: 100%;
+          padding: 20px 20px 38px;
           border: 1px solid var(--color-cloud);
-          border-radius: var(--radius-cards);
-          padding: 48px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
+          border-radius: 18px;
+          background: #fff;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
         }
-        .banner-content {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          max-width: 640px;
+        .home__item:hover {
+          border-color: var(--color-mist);
+          box-shadow: 0 12px 24px -14px rgba(9, 9, 11, 0.25);
+          transform: translateY(-2px);
         }
-        .banner-content h2 {
-          font-size: 28px;
-          font-weight: 700;
+        .home__item:focus-visible {
+          outline: 2px solid var(--color-obsidian);
+          outline-offset: 3px;
+        }
+        .home__item-icon {
+          display: grid;
+          place-items: center;
+          width: 36px;
+          height: 36px;
+          margin-bottom: 14px;
+          border-radius: 10px;
+          background: var(--color-paper);
+          color: var(--color-iron);
+          transition: color 0.15s ease;
+        }
+        .home__item:hover .home__item-icon {
           color: var(--color-obsidian);
         }
-        .banner-content p {
-          font-size: 15px;
-          color: var(--color-fog);
-          line-height: 1.5;
+        .home__item-name {
+          margin-bottom: 8px;
+          font-size: 16px;
+          font-weight: 700;
+          color: var(--color-graphite);
         }
-        @media (max-width: 900px) {
-          .hero-title { font-size: 40px; }
-          .features-grid { grid-template-columns: 1fr; }
-          .editorial-banner { flex-direction: column; align-items: flex-start; gap: 24px; }
+        .home__item-desc {
+          font-size: 13px;
+          line-height: 1.65;
+          color: var(--color-steel);
+        }
+        .home__item-arrow {
+          position: absolute;
+          right: 20px;
+          bottom: 16px;
+          color: var(--color-ash);
+          transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .home__item:hover .home__item-arrow {
+          transform: translateX(3px);
+          color: var(--color-obsidian);
+        }
+        @media (max-width: 780px) {
+          .home-container { padding: 56px 24px; }
+          .home__title { font-size: 34px; }
+          .home__list { grid-template-columns: 1fr; }
         }
       `}</style>
     </div>
