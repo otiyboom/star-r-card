@@ -47,7 +47,7 @@ export const Templates: React.FC = () => {
       <div className="templates-header">
         <div>
           <span className="badge-ember">TEMPLATE LIBRARY</span>
-          <h1 className="templates-title">卡牌模板库</h1>
+          <h1 className="templates-title">Genshin Impact二创卡牌模板库</h1>
           <p className="templates-subtitle">
             精选提瓦特各地区风格模板，预设 Z-Index 夹层、元素徽标与定制全息光谱。
           </p>
