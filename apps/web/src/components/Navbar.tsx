@@ -1,32 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Sparkles, Layers, Sliders, LayoutGrid, FileText, Award, ChevronDown } from 'lucide-react';
+import { Sparkles, Layers, Sliders, LayoutGrid } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
-  const moreButtonRef = useRef<HTMLButtonElement>(null);
-
-  // 点击外部或按 Esc 关闭下拉
-  useEffect(() => {
-    if (!moreOpen) return;
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!moreRef.current?.contains(event.target as Node)) setMoreOpen(false);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMoreOpen(false);
-        moreButtonRef.current?.focus();
-      }
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [moreOpen]);
-
   return (
     <header className="navbar-root">
       <div className="navbar-container">
@@ -62,6 +38,7 @@ export const Navbar: React.FC = () => {
             <LayoutGrid size={15} />
             模板库
           </NavLink>
+          {/*
           <NavLink
             to="/manage"
             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
@@ -69,39 +46,7 @@ export const Navbar: React.FC = () => {
             <FileText size={15} />
             卡牌管理
           </NavLink>
-
-          <div className="navbar-more" ref={moreRef}>
-            <button
-              ref={moreButtonRef}
-              type="button"
-              className={`nav-item ${moreOpen ? 'active' : ''}`}
-              aria-haspopup="menu"
-              aria-expanded={moreOpen}
-              onClick={() => setMoreOpen((open) => !open)}
-            >
-              更多
-              <ChevronDown size={14} className="navbar-more__caret" />
-            </button>
-
-            {moreOpen && (
-              <div className="navbar-more__menu" role="menu">
-                <Link
-                  to="/badge"
-                  role="menuitem"
-                  className="navbar-more__item"
-                  onClick={() => setMoreOpen(false)}
-                >
-                  <span className="navbar-more__icon">
-                    <Award size={15} />
-                  </span>
-                  <span>
-                    <span className="navbar-more__label">徽章预览</span>
-                    <span className="navbar-more__desc">马口铁徽章效果</span>
-                  </span>
-                </Link>
-              </div>
-            )}
-          </div>
+          */}
         </nav>
 
         {/* Right CTA */}
@@ -188,73 +133,6 @@ export const Navbar: React.FC = () => {
           background-color: #fff;
           font-weight: 600;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-        .navbar-more {
-          position: relative;
-        }
-        .navbar-more__caret {
-          transition: transform 180ms ease;
-        }
-        .navbar-more .nav-item[aria-expanded='true'] .navbar-more__caret {
-          transform: rotate(180deg);
-        }
-        .navbar-more__menu {
-          position: absolute;
-          top: calc(100% + 12px);
-          left: 50%;
-          min-width: 200px;
-          padding: 6px;
-          background: #fff;
-          border: 1px solid var(--color-cloud);
-          border-radius: 14px;
-          box-shadow: 0 18px 36px -14px rgba(9, 9, 11, 0.22), 0 4px 10px rgba(9, 9, 11, 0.06);
-          transform: translateX(-50%);
-          animation: navbarMoreIn 140ms ease-out;
-          z-index: 10;
-        }
-        @keyframes navbarMoreIn {
-          from { opacity: 0; transform: translate(-50%, -4px); }
-          to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .navbar-more__item {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 8px;
-          border-radius: 10px;
-          transition: background-color 140ms ease;
-        }
-        .navbar-more__item:hover {
-          background: var(--color-paper);
-        }
-        .navbar-more__icon {
-          display: grid;
-          place-items: center;
-          flex: 0 0 32px;
-          width: 32px;
-          height: 32px;
-          border-radius: 9px;
-          background: var(--color-paper);
-          color: var(--color-iron);
-        }
-        .navbar-more__label {
-          display: block;
-          font-size: 13px;
-          font-weight: 600;
-          color: var(--color-graphite);
-          line-height: 1.2;
-        }
-        .navbar-more__desc {
-          display: block;
-          margin-top: 3px;
-          font-size: 11px;
-          color: var(--color-fog);
-          line-height: 1.2;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .navbar-more__caret,
-          .navbar-more__item { transition: none; }
-          .navbar-more__menu { animation: none; }
         }
         .navbar-actions {
           display: flex;
